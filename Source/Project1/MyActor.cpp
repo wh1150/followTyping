@@ -27,20 +27,12 @@ void AMyActor::Tick(float DeltaTime)
 
 void AMyActor::TriggerEvent()
 {
-	FVector CurrentLocation = GetActorLocation();
 	int32 cnt = 0;
 	for (int32 i = 0; i < 10; i++)
 		if (Move(i))
 			cnt++;
 	
 	for (int32 i = 0; i < 10; i++) Turn();
-	
-	GEngine->AddOnScreenDebugMessage(
-		-1, 
-		10, 
-		FColor::Green, 
-		FString::Printf(TEXT("total move distance is %f "), FVector::Dist(CurrentLocation, GetActorLocation()))
-	);
 	
 	GEngine->AddOnScreenDebugMessage(
 		-1, 
@@ -59,14 +51,21 @@ bool AMyActor::Move(int32 i)
 	Target.Y = FMath::RandRange(-50.0, 50.0);
 	Target.Z = 0;
 
-	AddActorWorldOffset(Target);
 	FVector CurrentLocation = GetActorLocation();
+	AddActorWorldOffset(Target);
 	FString a = FString::Printf(TEXT("%d moves "), i+1);
 	if (GEngine) {
 		GEngine->AddOnScreenDebugMessage(-1, 10, FColor::Blue, a+(*CurrentLocation.ToString()));
 	}
 	UE_LOG(LogTemp, Warning, TEXT("%d moves %s"), i+1, *CurrentLocation.ToString());
 	
+	
+	GEngine->AddOnScreenDebugMessage(
+		-1, 
+		10, 
+		FColor::Green, 
+		FString::Printf(TEXT("this move distance is %f "), FVector::Dist(CurrentLocation, GetActorLocation()))
+	);
 	return true;
 }
 
